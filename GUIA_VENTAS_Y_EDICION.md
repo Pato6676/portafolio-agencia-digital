@@ -1,67 +1,43 @@
 # Guía de ventas y edición
 
-## 1. Datos que debes cambiar primero
+## 1. Cambiar número de WhatsApp
 
-Abre `config-estudio.js` y edita:
+El número (`528123773646`, 52 + 10 dígitos, sin `+`) aparece en dos lugares:
 
-| Campo | Qué poner |
-|---|---|
-| `whatsapp` | Tu número solo con dígitos y lada: `528112345678` (52 + 10 dígitos, sin `+`). |
-| `correo` | Tu correo de contacto. |
-| `desarrollador.nombre` | Tu nombre profesional. |
-| `github` | URL de tu perfil de GitHub. |
-| `disponibilidad` | `activa: false` oculta el aviso; o cambia el `texto`. |
-| `marca.nombre` | Nombre comercial (se actualiza en todo el sitio). |
+1. `js/site.js` → constante `WHATSAPP` (arma los mensajes prellenados).
+2. `index.html` → busca `528123773646` y reemplaza todas las apariciones (es el respaldo si el JavaScript no carga) y el número visible `81 2377 3646` en la sección de contacto.
 
-> Los textos son texto plano: no escribas etiquetas HTML, no se interpretan.
+## 2. Cambiar el mensaje de un botón
 
-## 2. Pegar los enlaces reales de tus demos
+Cada botón de WhatsApp tiene un atributo `data-wa` con el texto que se envía:
 
-Cuando publiques una demo (por ejemplo en GitHub Pages: `https://tuusuario.github.io/demo-menu-qr/`):
+```html
+<a class="btn btn-wa" href="https://wa.me/528123773646"
+   data-wa="Hola Bruno, vi tu portafolio y me interesa el Menú QR...">
+```
 
-1. Busca la solución en `soluciones` (por `id`, ej. `"menu-qr"`).
-2. Pega la URL en `demoUrl`:
-   ```js
-   demoUrl: "https://tuusuario.github.io/demo-menu-qr/",
-   ```
-3. Guarda. La tarjeta pasa sola de **"Próximamente en vivo"** a **"● En vivo"** y aparece el botón **Abrir demo**. La vista previa interactiva sigue disponible.
+Edita solo el texto entre comillas.
 
-Si dejas `demoUrl: ""` o `"Próximamente"`, no se genera ningún enlace (cero 404).
-Lo mismo aplica a `repo` y `demo` de cada proyecto técnico.
+## 3. Precios y tiempos de entrega
 
-## 3. Ajustar precios y cotizador
+Están escritos en `index.html` en dos lugares por sistema: el bloque `<dl class="meta">` de cada servicio y la tabla comparativa (`<table class="compare">`). Cambia ambos. El precio mínimo general también aparece en la portada (`desde $1,500 MXN`).
 
-- **Precio base y tiempo** de cada sistema: `precioDesde` y `entregaDias: [min, max]`.
-- **Reglas del cotizador** (`cotizador`): elementos incluidos, precio por bloque adicional, extras (`precio` fijo o `precioPorItem` con `minimo`) y multiplicadores de urgencia.
-- El mensaje de WhatsApp del cotizador se genera solo con el desglose.
+## 4. Actualizar capturas de los demos
 
-## 4. Agregar un proyecto técnico
-
-Copia un objeto de `proyectos` y cambia `titulo`, `tags` (son los filtros), `stack`, `problema`, `arquitectura`, `logros`, `repo` y `demo`. Los filtros se crean automáticamente desde los `tags`. Los proyectos incluidos son **ejemplos**: reemplázalos por los reales y evita afirmar métricas que no puedas demostrar.
+Las imágenes de `img/demos/` son capturas reales de cada demo a 390×780 px (densidad 2×, JPG). Si cambias un demo, toma una nueva captura con el mismo nombre de archivo.
 
 ## 5. Publicar cambios
 
-1. Haz commit y push a `main` (GitHub Pages se actualiza solo en 1–2 minutos).
-2. **Sube `VERSION` en `sw.js`** (`"ed-v1"` → `"ed-v2"`). Así los visitantes que ya instalaron la PWA reciben los cambios en vez de ver la versión guardada.
-3. Si cambias o agregas archivos `.js`/`.css`, agrégalos a la lista `ASSETS` de `sw.js`.
+Haz commit y push a `main`. GitHub Pages se actualiza solo en 1 o 2 minutos.
+
+Para ver la tarjeta nueva al compartir en WhatsApp después de cambiar `og-image.jpg`, comparte el enlace con un parámetro distinto, por ejemplo `…/portafolio-agencia-digital/?v=2`. WhatsApp guarda en caché la vista previa anterior.
 
 ## 6. Cómo prospectar con este enlace
 
-**Idea central:** no vendes "una página web", vendes *más pedidos/citas por WhatsApp sin mensualidades*. Deja que el negocio *pruebe* la vista previa en su propio celular.
+**Idea central:** no vendes "una página web", vendes *que no se pierdan pedidos ni citas*. Deja que el dueño pruebe el demo en su propio celular.
 
-1. **Elige negocios con dolor visible**: taquerías con menú en papel o en foto de Facebook, barberías que agendan por mensajes, tiendas que mandan fotos una por una.
-2. **Primer contacto (WhatsApp o en persona)**, corto y con la demo:
-   > Hola, soy [Nombre], desarrollo sistemas para negocios de Guadalupe/Monterrey. Armé una demo de menú con QR donde tus clientes piden y te llega el pedido ordenado a WhatsApp, sin mensualidades. Mírala aquí: [enlace]. ¿Te la preparo con tu logo y precios sin compromiso?
-3. **Comparte el enlace directo a la sección** que le interesa: `…/#demos` o `…/#cotizador`. Se ve con título y resumen profesionales en WhatsApp, Facebook y LinkedIn.
-4. **Haz que usen el cotizador**: les da un número claro y te llega el mensaje con todos los datos.
-5. **Cierre**: pide logo, productos/servicios y precios; entrega en 24–72 h; muéstrales el avance antes de cobrar el resto (ej. 50% anticipo / 50% entrega).
-6. **Después de la venta**: pide un testimonio y permiso para usar su sistema como demo real; reemplaza el `demoUrl` de ejemplo con el caso real.
-7. **QR del propio estudio**: genera un QR del enlace de este sitio y ponlo en tarjetas, stickers o historias.
-
-## 7. Probar antes de publicar
-
-```bash
-python3 -m http.server 8000   # abre http://localhost:8000
-```
-
-Revisa en el celular (o con las herramientas de desarrollo del navegador): carga sin errores en consola, cotizador, vistas previas, cambio de tema y botones de WhatsApp (que abran con el mensaje prellenado).
+1. **Elige negocios con un problema visible**: taquerías con el menú en una foto de Facebook, barberías que agendan por mensajes, tiendas que mandan fotos una por una.
+2. **Manda el enlace directo a la sección que le interesa**: `…/#menu-qr`, `…/#agenda`, `…/#catalogo`, `…/#crm` o `…/#demos`.
+3. **Cierre**: pide logo, productos o servicios y precios. Muestra el avance antes de cobrar el resto (por ejemplo 50 % de anticipo y 50 % a la entrega).
+4. **Después de la venta**: pide un testimonio y permiso para mostrar su sistema como caso real.
+5. **QR del estudio**: genera un QR de este enlace y ponlo en tarjetas o stickers.

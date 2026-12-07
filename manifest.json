@@ -1,13 +1,13 @@
 {
-  "name": "Estudio Digital MTY · Sistemas web y portafolio",
-  "short_name": "Estudio Digital",
-  "description": "Menús QR, citas por WhatsApp, catálogos y landing pages para negocios locales. Portafolio de ingeniería de software.",
+  "name": "Vldz Estudio · Sistemas web para negocios",
+  "short_name": "Vldz Estudio",
+  "description": "Menú QR con pedidos, agenda de citas, catálogo con carrito y mini CRM para negocios que venden por WhatsApp.",
   "lang": "es-MX",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0f17",
-  "theme_color": "#0b0f17",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
