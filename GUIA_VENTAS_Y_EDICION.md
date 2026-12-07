@@ -20,7 +20,7 @@ Edita solo el texto entre comillas.
 
 ## 3. Precios y tiempos de entrega
 
-Están escritos en `index.html` en dos lugares por sistema: el bloque `<dl class="meta">` de cada servicio y la tabla comparativa (`<table class="compare">`). Cambia ambos. El precio mínimo general también aparece en la portada (`desde $1,500 MXN`).
+Están escritos en `index.html`: en la línea `<p class="svc-meta">` de cada servicio (tiempo y precio) y en el índice numerado `<ol class="index">` (solo el tiempo). Cambia ambos. El precio mínimo general también aparece en la portada (`$1,500 MXN`).
 
 ## 4. Actualizar capturas de los demos
 
@@ -30,7 +30,7 @@ Las imágenes de `img/demos/` son capturas reales de cada demo a 390×780 px (de
 
 Haz commit y push a `main`. GitHub Pages se actualiza solo en 1 o 2 minutos.
 
-Para ver la tarjeta nueva al compartir en WhatsApp después de cambiar `og-image.jpg`, comparte el enlace con un parámetro distinto, por ejemplo `…/portafolio-agencia-digital/?v=2`. WhatsApp guarda en caché la vista previa anterior.
+La tarjeta al compartir usa `assets/logo-vldz.jpg` (1376×768). Debe ser un JPEG real: WhatsApp no siempre muestra WebP. Para ver la tarjeta nueva después de cambiar esa imagen, comparte el enlace con un parámetro distinto, por ejemplo `…/portafolio-agencia-digital/?v=2`. WhatsApp guarda en caché la vista previa anterior.
 
 ## 6. Cómo prospectar con este enlace
 

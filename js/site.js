@@ -45,7 +45,7 @@
 
   function select(tab) {
     current = tab.getAttribute('data-demo');
-    tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
     if (openLink) openLink.href = urlFor(current);
     if (live) { showIframe(); return; }
     poster.src = 'img/demos/' + current + '.jpg';

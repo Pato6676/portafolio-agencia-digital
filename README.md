@@ -12,7 +12,13 @@ index.html          Todo el contenido del sitio (textos, precios, enlaces)
 css/styles.css      Estilos (mobile-first; colores en :root)
 js/site.js          Mensajes de WhatsApp por botón y demos interactivos
 img/demos/          Capturas reales de cada demo (390×780 @2x)
-icons/              Favicon, íconos e imagen para compartir (og-image.jpg, 1200×630)
+assets/             Identidad de Vldz Estudio:
+                      logo-vldz.jpg             logo original (JPEG real; tarjeta al compartir)
+                      logo-vldz-original.webp   archivo original recibido (WebP)
+                      logo-vldz.svg             logo completo en vector, fondo transparente
+                      logo-vldz-horizontal.svg  versión horizontal (encabezado y pie)
+                      logo-vldz-monograma.svg   monograma V (favicon)
+icons/              Favicon PNG e íconos de la app
 manifest.json
 GUIA_VENTAS_Y_EDICION.md
 ```
