@@ -351,6 +351,37 @@ button { font: inherit; }
 .pv-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 7px; }
 .pv-tiles span { padding: 9px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); text-align: center; font-size: 9.5px; font-weight: 600; }
 
+/* Pantallas dentro del teléfono (la 1 se ve siempre; la 2 y 3 las muestra js/anim.js) */
+.pv-bar { position: relative; }
+.pv-cart { position: relative; margin-left: auto; display: grid; place-items: center; width: 24px; height: 24px; color: var(--forest); }
+.pv-cart .ic { width: 16px; height: 16px; }
+.pv-cart em { position: absolute; top: -3px; right: -4px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 99px; background: var(--gold); color: #fff; font: 700 9px/14px var(--f-body); font-style: normal; text-align: center; }
+.pv-screens { position: relative; overflow: hidden; }
+.pv-scr { position: relative; }
+.pv-scr.s2, .pv-scr.s3 { position: absolute; inset: 0; visibility: hidden; }
+.pv-h { margin: 9px 0 6px; font: 700 12px/1.2 var(--f-display); }
+.pv-line { display: flex; justify-content: space-between; gap: 6px; padding: 5px 0; border-bottom: 1px dashed var(--line-2); font-size: 10.5px; }
+.pv-tot { border-bottom: 0; font-size: 12px; font-weight: 700; }
+.pv-opt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 7px 0 2px; }
+.pv-opt span { padding: 5px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface); text-align: center; font-size: 9.5px; font-weight: 600; }
+.pv-opt .on { border-color: var(--forest); color: var(--forest); background: var(--forest-soft); }
+.pv-field { display: grid; gap: 1px; margin-bottom: 6px; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--surface); }
+.pv-field small { font-size: 8.5px; color: var(--muted); }
+.pv-field span { min-height: 14px; font-size: 11px; font-weight: 600; }
+.pv-cl { display: flex; align-items: center; gap: 7px; padding: 5px; margin-bottom: 5px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-size: 10.5px; }
+.pv-cl i { width: 26px; height: 26px; border-radius: 5px; flex: 0 0 auto; }
+.pv-cl span { flex: 1 1 auto; }
+.pv-cl span b { display: block; }
+.pv-cl small { color: var(--muted); font-size: 9.5px; }
+.pv-done { display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; padding-top: 20px; }
+.pv-done b { font: 700 13px/1.2 var(--f-display); }
+.pv-done small { font-size: 10px; color: var(--muted); max-width: 13em; }
+.pv-check { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--forest); margin-bottom: 6px; }
+.pv-check svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; }
+.pv-view { position: relative; height: calc(100% - 30px); overflow: hidden; }
+.pv-form { margin-top: 8px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); }
+.pv-form .pv-h { margin-top: 0; }
+
 /* ---------- Precios ---------- */
 .price-grid { display: grid; gap: 28px; }
 .ptable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
@@ -517,7 +548,7 @@ button { font: inherit; }
 
   .svc-wide { grid-column: 1 / -1; flex-direction: row; }
   .svc-wide .pv { flex: 0 0 44%; height: auto; min-height: 420px; border-bottom: 0; border-right: 1px solid var(--line); }
-  .svc-wide .pv-browser { top: 50%; transform: translateY(-58%); height: auto; right: 48px; left: 40px; border-radius: 10px; }
+  .svc-wide .pv-browser { top: 50%; transform: translateY(-55%); height: 320px; right: 48px; left: 40px; border-radius: 10px; }
   .svc-wide .pv-msg { bottom: 40px; right: 20px; }
   .svc-grid.single .svc-wide { flex-direction: column; }
   .svc-grid.single .svc-wide .pv { min-height: 280px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -546,7 +577,7 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html:not(.anim) *, html:not(.anim) *::before, html:not(.anim) *::after { animation: none !important; transition: none !important; }
 }
 
 /* Página a medida: bloque de ubicación en la vista previa */

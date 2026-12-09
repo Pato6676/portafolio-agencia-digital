@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Respeta "reducir movimiento" del sistema, salvo que la página fuerce las animaciones.
+  if (!window.VLDZ_FORCE_ANIM && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('anim');
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -78,78 +79,216 @@
     f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap');
   }
 
-  // ---------- 5. Vistas previas de las tarjetas: 3 pasos en bucle ----------
+  // ---------- 5. Vistas previas vivas: cada tarjeta actúa su propia historia ----------
+  function enter(els) {
+    els.forEach(function (el, i) {
+      el.classList.remove('enter'); void el.offsetWidth;
+      el.style.setProperty('--i', (i * 0.09) + 's');
+      el.classList.add('enter');
+    });
+  }
+  function press(el) { el.classList.remove('pressed', 'ready'); void el.offsetWidth; el.classList.add('pressed'); }
+  function money(n) { return '$' + n.toLocaleString('es-MX'); }
+  function countTo(el, from, to, ms) {
+    var t0 = null;
+    function f(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / ms);
+      el.textContent = money(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+  function bump(em, n) {
+    em.textContent = n;
+    em.classList.toggle('zero', n === 0);
+    if (n) { em.classList.remove('pop'); void em.offsetWidth; em.classList.add('pop'); }
+  }
+
   var flows = {
-    'menu-qr': { pick: '.pv-item', press: '.pv-cta', steps: ['Tu cliente elige', 'Envía su pedido', 'Te llega a WhatsApp'] },
-    'agenda': { pick: '.pv-slots .on', press: '.pv-cta', steps: ['Elige su horario', 'Confirma la cita', 'Te llega a WhatsApp'] },
-    'catalogo': { pick: '.pv-prods span', press: '.pv-cta', steps: ['Agrega al carrito', 'Envía su pedido', 'Te llega a WhatsApp'] },
-    'crm': { pick: '.pv-cols span', press: '.pv-cta', steps: ['Ves a quién seguir', 'Abres tu lista', 'Le escribes en un toque'] },
-    'a-medida': { pick: '.pv-tiles span:nth-child(2)', press: '.pv-hero em', steps: ['Te encuentran en internet', 'Piden por WhatsApp', 'Te llega la solicitud'] }
+    menu: {
+      steps: ['Tu cliente elige', 'Revisa su pedido', 'Te llega a WhatsApp'],
+      reset: function (c) {
+        $$('.pv-item', c.pv).forEach(function (x) { x.classList.remove('added'); });
+        bump($('.pv-cart em', c.pv), 0);
+        $('.pv-go', c.pv).textContent = 'Ver pedido · $0';
+      },
+      run: async function (c) {
+        var items = $$('.pv-item', c.pv), go = $('.pv-go', c.pv), em = $('.pv-cart em', c.pv);
+        var prices = [72, 55, 35], total = 0;
+        enter(items); await c.wait(700);
+        for (var i = 0; i < items.length; i++) {
+          await c.tap($('i', items[i]));
+          items[i].classList.add('added');
+          total += prices[i]; bump(em, i + 1);
+          go.textContent = 'Ver pedido · ' + money(total);
+          await c.wait(200);
+        }
+        go.classList.add('ready'); await c.wait(500);
+        await c.tap(go); press(go); await c.wait(250);
+        c.screen(2); c.step(2); enter($$('.s2 > *', c.pv)); await c.wait(1300);
+        var send = $('.pv-send', c.pv); send.classList.add('ready'); await c.wait(400);
+        await c.tap(send); press(send); await c.wait(250);
+        c.screen(3); c.step(3); c.fingerOff(); await c.wait(3600);
+      }
+    },
+    agenda: {
+      steps: ['Elige día y hora', 'Deja sus datos', 'Te llega a WhatsApp'],
+      reset: function (c) {
+        $$('.pv-days span, .pv-slots span', c.pv).forEach(function (x) { x.classList.remove('on'); });
+        $('.pv-slots', c.pv).classList.add('wait');
+        $$('.pv-type', c.pv).forEach(function (x) { x.textContent = ''; });
+      },
+      run: async function (c) {
+        var days = $$('.pv-days span', c.pv), slots = $$('.pv-slots span', c.pv);
+        enter(days); await c.wait(700);
+        await c.tap(days[2]); days[2].classList.add('on');
+        $('.pv-slots', c.pv).classList.remove('wait'); enter(slots); await c.wait(700);
+        await c.tap(slots[4]); slots[4].classList.add('on'); await c.wait(300);
+        var go = $('.pv-go', c.pv);
+        await c.tap(go); press(go); await c.wait(250);
+        c.screen(2); c.step(2); c.fingerOff(); await c.wait(500);
+        var fields = $$('.pv-type', c.pv);
+        for (var i = 0; i < fields.length; i++) await c.type(fields[i]);
+        var send = $('.pv-send', c.pv);
+        await c.tap(send); press(send); await c.wait(250);
+        c.screen(3); c.step(3); c.fingerOff(); await c.wait(3600);
+      }
+    },
+    catalogo: {
+      steps: ['Agrega al carrito', 'Revisa su carrito', 'Te llega a WhatsApp'],
+      reset: function (c) {
+        $$('.pv-prods span', c.pv).forEach(function (x) { x.classList.remove('picked'); });
+        bump($('.pv-cart em', c.pv), 0);
+        $('.pv-go', c.pv).textContent = 'Ver carrito · 0';
+      },
+      run: async function (c) {
+        var prods = $$('.pv-prods span', c.pv), go = $('.pv-go', c.pv), em = $('.pv-cart em', c.pv);
+        enter(prods); await c.wait(800);
+        for (var i = 0; i < 2; i++) {
+          await c.tap(prods[i]); prods[i].classList.add('picked');
+          bump(em, i + 1); go.textContent = 'Ver carrito · ' + (i + 1);
+          await c.wait(400);
+        }
+        go.classList.add('ready'); await c.wait(400);
+        await c.tap(go); press(go); await c.wait(250);
+        c.screen(2); c.step(2); enter($$('.s2 > *', c.pv)); await c.wait(1300);
+        var send = $('.pv-send', c.pv);
+        await c.tap(send); press(send); await c.wait(250);
+        c.screen(3); c.step(3); c.fingerOff(); await c.wait(3600);
+      }
+    },
+    crm: {
+      steps: ['Ves a quién cobrar', 'Te paga y lo mueves', 'Tus cuentas al día'],
+      reset: function (c) {
+        var m = $('.pv-mover', c.pv), colA = $('.pv-col-a', c.pv);
+        m.classList.remove('picked', 'paid');
+        colA.insertBefore(m, $('p', colA).nextSibling);
+        $$('.pv-sum b', c.pv).forEach(function (b) { b.textContent = money(+b.getAttribute('data-a')); });
+      },
+      run: async function (c) {
+        var m = $('.pv-mover', c.pv), colB = $('.pv-col-b', c.pv);
+        enter($$('.pv-cols span', c.pv)); await c.wait(800);
+        await c.tap(m); m.classList.add('picked'); await c.wait(900);
+        c.step(2);
+        // Mueve la tarjeta a "Pagado" con una transición suave (técnica FLIP)
+        var r0 = m.getBoundingClientRect();
+        colB.insertBefore(m, $('p', colB).nextSibling);
+        var r1 = m.getBoundingClientRect();
+        c.finger.style.transform = 'translate(' + (r1.left - c.pv.getBoundingClientRect().left + r1.width / 2) + 'px,' + (r1.top - c.pv.getBoundingClientRect().top + r1.height / 2) + 'px)';
+        m.style.transition = 'none';
+        m.style.transform = 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px)';
+        void m.offsetWidth;
+        m.style.transition = 'transform .8s cubic-bezier(.65,0,.35,1)';
+        m.style.transform = '';
+        await c.wait(800);
+        m.classList.remove('picked'); m.classList.add('paid'); c.fingerOff();
+        $$('.pv-sum b', c.pv).forEach(function (b) { countTo(b, +b.getAttribute('data-a'), +b.getAttribute('data-b'), 900); });
+        await c.wait(1100);
+        c.step(3); await c.wait(3600);
+        m.style.transition = '';
+      }
+    },
+    medida: {
+      steps: ['Te encuentran en internet', 'Te piden cita', 'Te llega la solicitud'],
+      reset: function (c) {
+        $('.pv-site', c.pv).style.transform = '';
+        $$('.pv-tiles span', c.pv).forEach(function (x) { x.classList.remove('picked'); });
+        $$('.pv-type', c.pv).forEach(function (x) { x.textContent = ''; });
+      },
+      run: async function (c) {
+        var site = $('.pv-site', c.pv), view = $('.pv-view', c.pv);
+        function scrollTo(el) {
+          var max = Math.max(0, site.scrollHeight - view.clientHeight);
+          site.style.transform = 'translateY(-' + Math.min(max, Math.max(0, el.offsetTop - 12)) + 'px)';
+        }
+        await c.wait(900);
+        var tile = $$('.pv-tiles span', c.pv)[1];
+        scrollTo($('.pv-tiles', c.pv)); await c.wait(1200);
+        await c.tap(tile); tile.classList.add('picked'); await c.wait(500);
+        c.step(2); scrollTo($('.pv-form', c.pv)); c.fingerOff(); await c.wait(1300);
+        var fields = $$('.pv-type', c.pv);
+        for (var i = 0; i < fields.length; i++) await c.type(fields[i]);
+        var send = $('.pv-send', c.pv);
+        await c.tap(send); press(send); await c.wait(300);
+        c.step(3); c.fingerOff(); await c.wait(3600);
+      }
+    }
   };
 
-  Object.keys(flows).forEach(function (id) {
-    var card = document.getElementById(id);
-    var pv = card && $('.pv', card);
-    if (!pv) return;
-    var cfg = flows[id];
-    var pick = $(cfg.pick, pv), press = $(cfg.press, pv);
-    if (!pick || !press) return;
-
+  $$('.pv[data-flow]').forEach(function (pv) {
+    var cfg = flows[pv.getAttribute('data-flow')];
+    if (!cfg) return;
+    var card = pv.closest('.svc');
     var label = document.createElement('span');
     label.className = 'pv-step';
     label.innerHTML = '<b>1</b><span></span>';
     var dots = document.createElement('span');
     dots.className = 'pv-dots';
     dots.innerHTML = '<i></i><i></i><i></i>';
-    pv.appendChild(label);
-    pv.appendChild(dots);
+    pv.appendChild(label); pv.appendChild(dots);
     var finger = makeFinger(pv);
-
     var visible = false, running = false;
+
+    var c = {
+      pv: pv, finger: finger,
+      wait: wait,
+      step: function (n) {
+        pv.setAttribute('data-step', String(n));
+        label.classList.add('swap');
+        setTimeout(function () {
+          label.querySelector('b').textContent = n;
+          label.querySelector('span').textContent = cfg.steps[n - 1];
+          label.classList.remove('swap');
+        }, 160);
+        $$('i', dots).forEach(function (d, i) { d.classList.toggle('on', i === n - 1); });
+      },
+      screen: function (n) { pv.setAttribute('data-screen', String(n)); },
+      tap: async function (el) { moveFinger(finger, pv, el); await wait(650); tapFinger(finger); await wait(200); },
+      fingerOff: function () { finger.classList.remove('on'); },
+      type: async function (el) {
+        var text = el.getAttribute('data-text'); el.textContent = ''; el.classList.add('typing');
+        for (var i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(55); }
+        el.classList.remove('typing'); await wait(250);
+      }
+    };
+
     new IntersectionObserver(function (e) {
       visible = e[0].isIntersecting;
       if (visible && !running) loop();
-    }, { threshold: .35 }).observe(pv);
-
-    function setStep(n) {
-      pv.setAttribute('data-step', String(n));
-      label.classList.add('swap');
-      setTimeout(function () {
-        label.querySelector('b').textContent = n;
-        label.querySelector('span').textContent = cfg.steps[n - 1];
-        label.classList.remove('swap');
-      }, 180);
-      $$('i', dots).forEach(function (d, i) { d.classList.toggle('on', i === n - 1); });
-    }
+    }, { threshold: .3 }).observe(pv);
 
     async function loop() {
       running = true;
-      while (visible && document.contains(pv)) {
-        if (card.hidden) { await wait(600); continue; }
-        // Paso 1: el cliente elige
-        pick.classList.remove('picked');
-        setStep(1);
-        await wait(500);
-        moveFinger(finger, pv, pick);
-        await wait(750);
-        tapFinger(finger);
-        pick.classList.add('picked');
-        await wait(1300);
-        // Paso 2: confirma
-        setStep(2);
-        moveFinger(finger, pv, press);
-        await wait(750);
-        tapFinger(finger);
-        press.classList.remove('pressed'); void press.offsetWidth; press.classList.add('pressed');
-        await wait(900);
-        // Paso 3: llega el mensaje
-        finger.classList.remove('on');
-        setStep(3);
-        await wait(3200);
+      while (visible) {
+        if (card && card.hidden) { await wait(600); continue; }
+        c.fingerOff(); c.screen(1); cfg.reset(c); c.step(1);
+        await wait(400);
+        await cfg.run(c);
       }
       running = false;
     }
-    setStep(1);
+    c.screen(1); cfg.reset(c); c.step(1);
   });
 
   // ---------- 6. Portada: pedido que se arma solo ----------

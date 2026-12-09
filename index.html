@@ -204,14 +204,28 @@
 
           <!-- 1. Menú QR -->
           <article class="svc" id="menu-qr" data-cat="pedidos" aria-labelledby="h-menu">
-            <div class="pv" aria-hidden="true">
+            <div class="pv" data-flow="menu" aria-hidden="true">
               <div class="pv-phone">
-                <div class="pv-bar"><span class="pv-logo">EG</span><b>Taquería El Güero</b></div>
-                <div class="pv-chips"><span class="on">Tacos</span><span>Gringas</span><span>Bebidas</span></div>
-                <div class="pv-item"><span class="food f1"></span><span><b>Tacos al pastor</b><small>$72</small></span><i>+</i></div>
-                <div class="pv-item"><span class="food f2"></span><span><b>Gringa</b><small>$55</small></span><i>+</i></div>
-                <div class="pv-item"><span class="food f3"></span><span><b>Horchata</b><small>$35</small></span><i>+</i></div>
-                <div class="pv-cta">Enviar pedido · $162</div>
+                <div class="pv-bar"><span class="pv-logo">EG</span><b>Taquería El Güero</b><span class="pv-cart"><svg class="ic"><use href="#i-bag"/></svg><em>3</em></span></div>
+                <div class="pv-screens">
+                  <div class="pv-scr s1">
+                    <div class="pv-chips"><span class="on">Tacos</span><span>Gringas</span><span>Bebidas</span></div>
+                    <div class="pv-item"><span class="food f1"></span><span><b>Tacos al pastor</b><small>$72</small></span><i>+</i></div>
+                    <div class="pv-item"><span class="food f2"></span><span><b>Gringa</b><small>$55</small></span><i>+</i></div>
+                    <div class="pv-item"><span class="food f3"></span><span><b>Horchata</b><small>$35</small></span><i>+</i></div>
+                    <div class="pv-cta pv-go">Ver pedido · $162</div>
+                  </div>
+                  <div class="pv-scr s2">
+                    <p class="pv-h">Tu pedido</p>
+                    <div class="pv-line"><span>1 × Tacos al pastor</span><b>$72</b></div>
+                    <div class="pv-line"><span>1 × Gringa</span><b>$55</b></div>
+                    <div class="pv-line"><span>1 × Horchata</span><b>$35</b></div>
+                    <div class="pv-opt"><span class="on">A domicilio</span><span>Recoger</span></div>
+                    <div class="pv-line pv-tot"><span>Total</span><b>$162</b></div>
+                    <div class="pv-cta pv-send">Enviar por WhatsApp</div>
+                  </div>
+                  <div class="pv-scr s3 pv-done"><span class="pv-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>¡Pedido enviado!</b><small>Ya está en el WhatsApp del negocio</small></div>
+                </div>
               </div>
               <div class="pv-msg">
                 <p class="pv-msg-h"><svg class="ic"><use href="#i-chat"/></svg>Nuevo pedido</p>
@@ -247,13 +261,25 @@
 
           <!-- 2. Agenda -->
           <article class="svc" id="agenda" data-cat="citas" aria-labelledby="h-agenda">
-            <div class="pv" aria-hidden="true">
+            <div class="pv" data-flow="agenda" aria-hidden="true">
               <div class="pv-phone">
                 <div class="pv-bar"><span class="pv-logo">BN</span><b>Barbería Norte</b></div>
-                <p class="pv-sub">Corte + barba · 45 min</p>
-                <div class="pv-days"><span>Mié<b>12</b></span><span>Jue<b>13</b></span><span class="on">Vie<b>14</b></span><span>Sáb<b>15</b></span></div>
-                <div class="pv-slots"><span class="off">10:00</span><span>11:00</span><span class="off">12:30</span><span>16:00</span><span class="on">17:30</span><span>18:30</span></div>
-                <div class="pv-cta">Confirmar cita</div>
+                <div class="pv-screens">
+                  <div class="pv-scr s1">
+                    <p class="pv-sub">Corte + barba · 45 min · $180</p>
+                    <div class="pv-days"><span>Mié<b>12</b></span><span>Jue<b>13</b></span><span class="on">Vie<b>14</b></span><span>Sáb<b>15</b></span></div>
+                    <div class="pv-slots"><span class="off">10:00</span><span>11:00</span><span class="off">12:30</span><span>16:00</span><span class="on">17:30</span><span>18:30</span></div>
+                    <div class="pv-cta pv-go">Continuar</div>
+                  </div>
+                  <div class="pv-scr s2">
+                    <p class="pv-h">Tus datos</p>
+                    <div class="pv-field"><small>Nombre</small><span class="pv-type" data-text="Carlos Ramírez">Carlos Ramírez</span></div>
+                    <div class="pv-field"><small>Teléfono</small><span class="pv-type" data-text="81 1234 5678">81 1234 5678</span></div>
+                    <div class="pv-line"><span>Vie 14 · 5:30 pm</span><b>$180</b></div>
+                    <div class="pv-cta pv-send">Confirmar cita</div>
+                  </div>
+                  <div class="pv-scr s3 pv-done"><span class="pv-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>¡Cita agendada!</b><small>Viernes 14 · 5:30 pm</small></div>
+                </div>
               </div>
               <div class="pv-msg">
                 <p class="pv-msg-h"><svg class="ic"><use href="#i-calendar"/></svg>Nueva cita</p>
@@ -289,17 +315,29 @@
 
           <!-- 3. Catálogo -->
           <article class="svc" id="catalogo" data-cat="catalogo" aria-labelledby="h-cat">
-            <div class="pv" aria-hidden="true">
+            <div class="pv" data-flow="catalogo" aria-hidden="true">
               <div class="pv-phone">
-                <div class="pv-bar"><span class="pv-logo">TL</span><b>Tienda Luna</b></div>
-                <div class="pv-search">Buscar producto…</div>
-                <div class="pv-prods">
-                  <span><i class="p1"></i><b>Blusa lino</b><small>$249</small></span>
-                  <span><i class="p2"></i><b>Bolsa tejida</b><small>$320</small></span>
-                  <span><i class="p3"></i><b>Sandalia</b><small>$389</small></span>
-                  <span><i class="p4"></i><b>Aretes</b><small>$120</small></span>
+                <div class="pv-bar"><span class="pv-logo">TL</span><b>Tienda Luna</b><span class="pv-cart"><svg class="ic"><use href="#i-bag"/></svg><em>2</em></span></div>
+                <div class="pv-screens">
+                  <div class="pv-scr s1">
+                    <div class="pv-search">Buscar producto…</div>
+                    <div class="pv-prods">
+                      <span><i class="p1"></i><b>Blusa lino</b><small>$249</small></span>
+                      <span><i class="p2"></i><b>Bolsa tejida</b><small>$320</small></span>
+                      <span><i class="p3"></i><b>Sandalia</b><small>$389</small></span>
+                      <span><i class="p4"></i><b>Aretes</b><small>$120</small></span>
+                    </div>
+                    <div class="pv-cta pv-go">Ver carrito · 2</div>
+                  </div>
+                  <div class="pv-scr s2">
+                    <p class="pv-h">Tu carrito</p>
+                    <div class="pv-cl"><i class="p1"></i><span><b>Blusa lino</b><small>Talla M</small></span><b>$249</b></div>
+                    <div class="pv-cl"><i class="p2"></i><span><b>Bolsa tejida</b><small>Beige</small></span><b>$320</b></div>
+                    <div class="pv-line pv-tot"><span>Total</span><b>$569</b></div>
+                    <div class="pv-cta pv-send">Enviar pedido</div>
+                  </div>
+                  <div class="pv-scr s3 pv-done"><span class="pv-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>¡Pedido enviado!</b><small>La tienda ya lo tiene en WhatsApp</small></div>
                 </div>
-                <div class="pv-cta">Ver carrito · 2</div>
               </div>
               <div class="pv-msg">
                 <p class="pv-msg-h"><svg class="ic"><use href="#i-bag"/></svg>Nuevo pedido</p>
@@ -335,20 +373,24 @@
 
           <!-- 4. Mini CRM -->
           <article class="svc" id="crm" data-cat="clientes" aria-labelledby="h-crm">
-            <div class="pv" aria-hidden="true">
+            <div class="pv" data-flow="crm" aria-hidden="true">
               <div class="pv-phone">
                 <div class="pv-bar"><span class="pv-logo">TM</span><b>Taller Martínez</b></div>
-                <div class="pv-sum"><span>Cobrado<b>$18,400</b></span><span>Por cobrar<b>$6,250</b></span></div>
-                <div class="pv-cols">
-                  <div><p>Cotizado</p><span>Sr. Treviño<small>$2,800</small></span><span>Ana G.<small>$1,450</small></span></div>
-                  <div><p>Pagado</p><span class="ok">L. Soto<small>$3,200</small></span></div>
+                <div class="pv-screens">
+                  <div class="pv-scr s1">
+                    <div class="pv-sum"><span>Cobrado<b data-a="18400" data-b="21200">$18,400</b></span><span>Por cobrar<b data-a="6250" data-b="3450">$6,250</b></span></div>
+                    <div class="pv-cols">
+                      <div class="pv-col-a"><p>Cotizado</p><span class="pv-mover">Sr. Treviño<small>$2,800</small></span><span>Ana G.<small>$1,450</small></span></div>
+                      <div class="pv-col-b"><p>Pagado</p><span class="ok">L. Soto<small>$3,200</small></span></div>
+                    </div>
+                    <div class="pv-cta pv-go">Llamar hoy: 3 clientes</div>
+                  </div>
                 </div>
-                <div class="pv-cta">Llamar hoy: 3 clientes</div>
               </div>
               <div class="pv-msg">
-                <p class="pv-msg-h"><svg class="ic"><use href="#i-kanban"/></svg>Seguimiento</p>
-                <p>Sr. Treviño · Cotizado<br>Afinación completa</p>
-                <p class="pv-msg-t">Recordar hoy · $2,800</p>
+                <p class="pv-msg-h"><svg class="ic"><use href="#i-kanban"/></svg>Pago registrado</p>
+                <p>Sr. Treviño<br>Afinación completa</p>
+                <p class="pv-msg-t">+ $2,800 cobrados</p>
               </div>
             </div>
             <div class="svc-body">
@@ -379,14 +421,22 @@
 
           <!-- 5. A medida -->
           <article class="svc svc-wide" id="a-medida" data-cat="medida" aria-labelledby="h-medida">
-            <div class="pv pv-web" aria-hidden="true">
+            <div class="pv pv-web" data-flow="medida" aria-hidden="true">
               <div class="pv-browser">
                 <div class="pv-bb"><i></i><i></i><i></i><span>tunegocio.com</span></div>
-                <div class="pv-site">
-                  <div class="pv-nav"><span class="pv-logo">AR</span><b>Autoservicio Reyes</b><em>Servicios · Ubicación · Contacto</em></div>
-                  <div class="pv-hero"><b>Mantenimiento para tu auto, el mismo día.</b><span>Lun a Sáb · 8:00 a 19:00</span><em>Agendar por WhatsApp</em></div>
-                  <div class="pv-tiles"><span>Afinación</span><span>Frenos</span><span>Suspensión</span></div>
-                  <div class="pv-map"><svg class="ic"><use href="#i-pin"/></svg>Av. Benito Juárez 210, Guadalupe · Ver en mapa</div>
+                <div class="pv-view">
+                  <div class="pv-site">
+                    <div class="pv-nav"><span class="pv-logo">AR</span><b>Autoservicio Reyes</b><em>Servicios · Ubicación · Contacto</em></div>
+                    <div class="pv-hero"><b>Mantenimiento para tu auto, el mismo día.</b><span>Lun a Sáb · 8:00 a 19:00</span><em>Agendar por WhatsApp</em></div>
+                    <div class="pv-tiles"><span>Afinación</span><span>Frenos</span><span>Suspensión</span></div>
+                    <div class="pv-map"><svg class="ic"><use href="#i-pin"/></svg>Av. Benito Juárez 210, Guadalupe · Ver en mapa</div>
+                    <div class="pv-form">
+                      <p class="pv-h">Pide tu cita</p>
+                      <div class="pv-field"><small>Servicio</small><span class="pv-type" data-text="Frenos">Frenos</span></div>
+                      <div class="pv-field"><small>Auto</small><span class="pv-type" data-text="Nissan Versa 2019">Nissan Versa 2019</span></div>
+                      <div class="pv-cta pv-send">Enviar solicitud</div>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="pv-msg">
