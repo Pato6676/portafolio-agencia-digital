@@ -33,9 +33,15 @@ Los precios de lanzamiento aparecen en `index.html` en tres lugares. Si cambias 
 - Las pestañas del selector usan `data-filter`, y cada tarjeta `data-cat` (`pedidos`, `citas`, `catalogo`, `clientes`, `medida`).
 - Las capturas de `img/demos/` ya no se muestran en la página; se conservan como referencia.
 
+## 4b. Animaciones
+
+- Están en `css/anim.css` y `js/anim.js`. Si `js/anim.js` no carga, la página se ve completa pero quieta.
+- El guion de cada vista previa (qué toca el dedo, qué se escribe, cuánto dura cada paso) está en `js/anim.js`, en el objeto `flows`.
+- En `index.html`, la línea `window.VLDZ_FORCE_ANIM = true;` hace que las animaciones se vean aunque el celular o la computadora tenga activado "reducir movimiento". Bórrala si prefieres que esas personas vean la página quieta.
+
 ## 5. Publicar cambios
 
-Si cambias `css/styles.css` o `js/site.js`, sube también el número `?v=` en las líneas que los cargan en `index.html` (por ejemplo `?v=20261209` → `?v=20261210`). Así los navegadores descargan la versión nueva en lugar de usar la guardada.
+Si cambias `css/styles.css` o `js/site.js`, sube también el número `?v=` en las líneas que los cargan en `index.html` (por ejemplo `?v=20261209b` → `?v=20261210`). Así los navegadores descargan la versión nueva en lugar de usar la guardada.
 
 Haz commit y push a `main`. GitHub Pages se actualiza solo en 1 o 2 minutos.
 
