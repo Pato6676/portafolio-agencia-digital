@@ -1,0 +1,104 @@
+/* Vldz Estudio — animaciones. Solo se activan si js/anim.js agrega la clase .anim
+   (y nunca si el visitante pidió reducir movimiento en su celular o computadora). */
+
+/* ---------- 1. Aparición suave al bajar ---------- */
+.anim .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.anim .rv.in { opacity: 1; transform: none; }
+
+/* ---------- 2. Encabezado con sombra al bajar ---------- */
+.anim .top { transition: box-shadow .25s ease; }
+.anim .top.scrolled { box-shadow: 0 6px 20px rgba(24, 24, 27, .06); }
+
+/* ---------- 3. Barra inferior: aparece después de la portada ---------- */
+@media (max-width: 1023px) {
+  .anim .mbar { transform: translateY(110%); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .anim .mbar.up { transform: none; }
+}
+
+/* ---------- 4. Dedo que toca la pantalla ---------- */
+.finger {
+  position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none;
+  width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+  background: rgba(24, 24, 27, .22); border: 2px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, .25);
+  opacity: 0; transition: transform .65s cubic-bezier(.45, .05, .25, 1), opacity .3s ease;
+}
+.finger.on { opacity: 1; }
+.finger.tap { animation: tap .45s ease; }
+.finger.tap::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%;
+  border: 2px solid var(--gold); animation: ripple .55s ease-out forwards;
+}
+@keyframes tap { 40% { scale: .78; } }
+@keyframes ripple { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 2.4; } }
+
+/* ---------- 5. Vistas previas que cambian solas (3 pasos) ---------- */
+.pv-step {
+  position: absolute; right: 14px; top: 12px; z-index: 5;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px 5px 5px; border-radius: 99px;
+  background: rgba(255, 255, 255, .92); border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, .06);
+  font: 600 12px/1.2 var(--f-body); color: var(--ink);
+}
+.pv-step b {
+  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--forest); color: #fff; font-size: 11px;
+}
+.pv-step span { transition: opacity .25s ease; }
+.pv-step.swap span { opacity: 0; }
+.pv-dots { position: absolute; left: 50%; bottom: 8px; z-index: 5; display: flex; gap: 5px; transform: translateX(-50%); }
+.pv-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(22, 58, 40, .22); transition: width .3s ease, background-color .3s ease; }
+.pv-dots i.on { width: 18px; background: var(--forest); }
+
+.anim .pv .pv-msg { transition: opacity .4s ease, transform .5s cubic-bezier(.2, .9, .3, 1.25); }
+.anim .pv:not([data-step="3"]) .pv-msg { opacity: 0; transform: translateY(18px) scale(.94); }
+.anim .pv[data-step="3"] .pv-phone, .anim .pv[data-step="3"] .pv-browser { filter: saturate(.85); }
+.anim .pv-phone, .anim .pv-browser { transition: filter .4s ease; }
+
+/* Lo que el cliente elige (paso 1) */
+.anim .picked { transition: box-shadow .25s ease, background-color .25s ease, color .25s ease; }
+.anim .pv-item.picked { box-shadow: 0 0 0 2px var(--gold); }
+.anim .pv-slots .on:not(.picked) { background: var(--surface); border-color: var(--line-2); color: var(--ink); }
+.anim .pv-slots .on.picked { background: var(--gold); border-color: var(--gold); color: #fff; }
+.anim .pv-prods span { position: relative; }
+.anim .pv-prods span.picked { box-shadow: 0 0 0 2px var(--forest); }
+.anim .pv-prods span.picked::after {
+  content: "Agregado"; position: absolute; top: 6px; left: 6px; padding: 2px 6px; border-radius: 99px;
+  background: var(--forest); color: #fff; font-size: 8.5px; font-weight: 700;
+}
+.anim .pv-cols span.picked { background: var(--gold-soft); }
+.anim .pv-tiles span.picked { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+/* Botón presionado (paso 2) */
+.anim .pressed { animation: press .5s ease; }
+@keyframes press { 35% { transform: scale(.94); filter: brightness(1.15); } }
+
+/* ---------- 6. Portada: el pedido se arma solo hasta que el visitante toca ---------- */
+.hero-demo .phone { position: relative; }
+.wa-lines li { transition: background-color .6s ease; border-radius: 4px; }
+.wa-lines li.flash { background: var(--gold-soft); transition: none; }
+.typing { display: none; gap: 4px; padding: 8px 0 4px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); animation: dots 1s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dots { 30% { transform: translateY(-4px); background: var(--gold); } }
+.wa-card.is-typing .typing { display: flex; }
+.wa-card.is-typing .wa-lines, .wa-card.is-typing .wa-total { display: none; }
+
+/* ---------- 7. Botón principal con brillo sutil ---------- */
+.anim .hero .btn-wa { position: relative; overflow: hidden; }
+.anim .hero .btn-wa::after {
+  content: ""; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent);
+  transform: translateX(-160%); animation: shine 5s ease-in-out 2s infinite;
+}
+@keyframes shine { 0%, 70% { transform: translateX(-160%); } 100% { transform: translateX(360%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .finger, .pv-step, .pv-dots, .typing { display: none !important; }
+}
+
+/* Vistas previas un poco más altas para que se vea el botón que se toca en el paso 2 */
+.anim .pv { height: 270px; }
+@media (min-width: 1024px) { .anim .pv { height: 290px; } .anim .svc-wide .pv { height: auto; } }
