@@ -294,9 +294,24 @@
   // ---------- 7. Cinta de negocios (se duplica para que el giro no tenga cortes) ----------
   var bizTrack = $('.biz-track'), bizList = $('.biz-list');
   if (bizTrack && bizList) {
-    var copy = bizList.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    bizTrack.appendChild(copy);
+    // Pone tantas copias como hagan falta para cubrir cualquier ancho de pantalla
+    // y recorre exactamente el ancho de una copia, así nunca queda un hueco vacío.
+    var fillBiz = function () {
+      var w = bizList.offsetWidth;
+      if (!w) return;
+      var need = Math.ceil(window.innerWidth / w) + 1;
+      var have = bizTrack.children.length;
+      for (; have < need; have++) {
+        var copy = bizList.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        bizTrack.appendChild(copy);
+      }
+      bizTrack.style.setProperty('--biz-w', w + 'px');
+      bizTrack.style.animationDuration = Math.round(w / 40) + 's';
+    };
+    fillBiz();
+    window.addEventListener('resize', fillBiz);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fillBiz);
   }
 
   // ---------- 8. Pastilla que se desliza entre pestañas ----------

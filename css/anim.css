@@ -152,7 +152,7 @@
 .anim .biz-list { flex-wrap: nowrap; padding: 0 14px; }
 .anim .biz { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .anim .biz:hover .biz-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee { to { transform: translateX(calc(-1 * var(--biz-w, 50%))); } }
 
 /* Pastilla verde que se desliza entre las pestañas */
 .filters { position: relative; }

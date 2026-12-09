@@ -41,7 +41,7 @@ Los precios de lanzamiento aparecen en `index.html` en tres lugares. Si cambias 
 
 ## 5. Publicar cambios
 
-Si cambias `css/styles.css` o `js/site.js`, sube también el número `?v=` en las líneas que los cargan en `index.html` (por ejemplo `?v=20261209b` → `?v=20261210`). Así los navegadores descargan la versión nueva en lugar de usar la guardada.
+Si cambias `css/styles.css` o `js/site.js`, sube también el número `?v=` en las líneas que los cargan en `index.html` (por ejemplo `?v=20261209c` → `?v=20261210`). Así los navegadores descargan la versión nueva en lugar de usar la guardada.
 
 Haz commit y push a `main`. GitHub Pages se actualiza solo en 1 o 2 minutos.
 
