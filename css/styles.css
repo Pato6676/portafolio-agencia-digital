@@ -186,6 +186,16 @@ button { font: inherit; }
 .hero-hint { margin-top: 16px; font-size: .9375rem; color: var(--muted); text-align: center; }
 .hero-hint .ic { color: var(--gold); width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; }
 
+/* ---------- Cinta de tipos de negocio ---------- */
+.biz { border-top: 1px solid var(--line); background: var(--paper); padding: 16px 0; overflow: hidden; }
+.biz-track { display: flex; justify-content: center; }
+.biz-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; padding: 0 var(--gutter); }
+.biz-list li { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1rem; color: var(--ink-2); white-space: nowrap; }
+.biz-list .ic { color: var(--gold-ink); }
+
+/* Insignias de la portada (solo computadora) */
+.hero-badge { display: none; }
+
 /* ---------- Franja de beneficios ---------- */
 .perks { background: var(--surface); border-block: 1px solid var(--line); }
 .perks-grid { display: grid; gap: 0; }
@@ -526,6 +536,14 @@ button { font: inherit; }
   .phone { max-width: 320px; }
   .wa-card { position: absolute; right: 0; top: 46%; margin: 0; width: 270px; }
   .hero-hint { width: 320px; }
+  .hero-badge {
+    position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line);
+    box-shadow: var(--shadow); font-size: .875rem; font-weight: 600; white-space: nowrap;
+  }
+  .hero-badge .ic { width: 16px; height: 16px; color: var(--forest); stroke-width: 2.2; }
+  .hb1 { left: -56px; top: -18px; }
+  .hb2 { right: 8px; top: 64px; }
 
   .perks-grid { grid-template-columns: repeat(4, 1fr); }
   .perks-grid li { padding: 22px 16px; }

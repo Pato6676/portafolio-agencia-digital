@@ -134,3 +134,54 @@
   transform: translateX(-160%); animation: shine 5s ease-in-out 2s infinite;
 }
 @keyframes shine { 0%, 70% { transform: translateX(-160%); } 100% { transform: translateX(360%); } }
+
+/* ---------- 8. Detalles extra ---------- */
+/* Subrayado dorado que se dibuja en el título principal */
+.anim .hl { background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 1s cubic-bezier(.65, 0, .35, 1) .5s; }
+.anim h1.in .hl { background-size: 100% 100%; }
+/* Línea dorada de los títulos de sección que crece */
+.anim .rv .kicker::before { width: 0; transition: width .6s ease .35s; }
+.anim .rv.in .kicker::before { width: 20px; }
+
+/* Insignias flotantes de la portada */
+.anim .hero-badge { animation: float 5.5s ease-in-out infinite; }
+.anim .hb2 { animation-delay: -2.5s; }
+
+/* Cinta de negocios que se desliza sola */
+.anim .biz-track { justify-content: flex-start; width: max-content; animation: marquee 32s linear infinite; }
+.anim .biz-list { flex-wrap: nowrap; padding: 0 14px; }
+.anim .biz { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.anim .biz:hover .biz-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Pastilla verde que se desliza entre las pestañas */
+.filters { position: relative; }
+.filter-pill { position: absolute; left: 0; top: 0; border-radius: 99px; background: var(--forest); transition: transform .4s cubic-bezier(.65, 0, .35, 1), width .4s cubic-bezier(.65, 0, .35, 1), top .4s ease; pointer-events: none; }
+.anim .filters button { position: relative; z-index: 1; }
+.anim .filters.has-pill button[aria-pressed="true"] { background: transparent; border-color: transparent; }
+
+/* Tarjetas que se elevan al pasar el mouse (computadora) */
+@media (hover: hover) and (min-width: 1024px) {
+  .anim .svc { transition: translate .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: 0s, 0s, var(--d, 0s), var(--d, 0s); }
+  .anim .svc:hover { translate: 0 -6px; box-shadow: 0 2px 4px rgba(24, 24, 27, .04), 0 24px 48px rgba(22, 58, 40, .14); }
+  .anim .btn-line .ic { transition: transform .25s ease; }
+  .anim .btn-line:hover .ic { transform: translate(2px, -2px); }
+}
+
+/* Pasos unidos por una línea que se dibuja */
+@media (min-width: 1024px) {
+  .anim .steps { position: relative; }
+  .anim .steps::before {
+    content: ""; position: absolute; z-index: 1; top: 48px; left: 48px; right: calc((100% - 28px) / 3 - 48px);
+    height: 2px; background: repeating-linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 14px);
+    transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.65, 0, .35, 1) .3s;
+  }
+  .anim .steps.go::before { transform: none; }
+  .anim .step-n { position: relative; z-index: 2; }
+}
+.anim .steps li.in .step-n { animation: pop .5s cubic-bezier(.2, .9, .3, 1.4) calc(var(--d, 0s) + .2s) both; }
+
+/* Preguntas que se abren con suavidad */
+.anim .faq details[open] p { animation: rise .35s ease both; }
+.anim .faq details { transition: border-color .2s ease, box-shadow .2s ease, opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.anim .faq details[open] { border-color: var(--line-2); box-shadow: var(--shadow); }

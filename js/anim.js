@@ -291,6 +291,50 @@
     c.screen(1); cfg.reset(c); c.step(1);
   });
 
+  // ---------- 7. Cinta de negocios (se duplica para que el giro no tenga cortes) ----------
+  var bizTrack = $('.biz-track'), bizList = $('.biz-list');
+  if (bizTrack && bizList) {
+    var copy = bizList.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    bizTrack.appendChild(copy);
+  }
+
+  // ---------- 8. Pastilla que se desliza entre pestañas ----------
+  var fwrap = $('.filters');
+  if (fwrap) {
+    var pill = document.createElement('span');
+    pill.className = 'filter-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    fwrap.insertBefore(pill, fwrap.firstChild);
+    fwrap.classList.add('has-pill');
+    var placePill = function () {
+      var on = $('[aria-pressed="true"]', fwrap);
+      if (!on) return;
+      pill.style.width = on.offsetWidth + 'px';
+      pill.style.height = on.offsetHeight + 'px';
+      pill.style.top = on.offsetTop + 'px';
+      pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    };
+    $$('button', fwrap).forEach(function (b) {
+      b.addEventListener('click', function () {
+        setTimeout(placePill, 0);
+        if (fwrap.scrollWidth > fwrap.clientWidth) fwrap.scrollTo({ left: b.offsetLeft - (fwrap.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+      });
+    });
+    window.addEventListener('resize', placePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+    placePill();
+  }
+
+  // ---------- 9. Línea entre los pasos ----------
+  var stepsEl = $('.steps');
+  if (stepsEl) {
+    var stepsIO = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { stepsEl.classList.add('go'); stepsIO.disconnect(); }
+    }, { threshold: .4 });
+    stepsIO.observe(stepsEl);
+  }
+
   // ---------- 6. Portada: pedido que se arma solo ----------
   var menu = $('#hero-menu'), phone = $('.hero-demo .phone'), waCard = $('.wa-card');
   if (!menu || !phone || !waCard) return;
