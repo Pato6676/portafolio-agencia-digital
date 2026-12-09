@@ -20,11 +20,18 @@ Edita solo el texto entre comillas.
 
 ## 3. Precios y tiempos de entrega
 
-Están escritos en `index.html`: en la línea `<p class="svc-meta">` de cada servicio (tiempo y precio) y en el índice numerado `<ol class="index">` (solo el tiempo). Cambia ambos. El precio mínimo general también aparece en la portada (`$1,500 MXN`).
+Los precios de lanzamiento aparecen en `index.html` en tres lugares. Si cambias uno, cambia los tres:
 
-## 4. Actualizar capturas de los demos
+1. **Tarjeta de cada servicio**: bloque `<div class="price">` (pago inicial y mensualidad) y línea `<p class="svc-time">` (tiempo de entrega). El mensaje de WhatsApp (`data-wa`) de cada tarjeta también menciona el precio.
+2. **Tabla de precios**: sección `id="precios"` (`<table class="ptable">`) y la tarjeta de mantenimiento de $50 MXN/mes.
+3. **Portada y franja de beneficios**: "Desde $300 MXN" en `hero-price`, en `perks` y en la barra inferior del celular (`mbar`). También en las etiquetas `<meta>` de la cabecera.
 
-Las imágenes de `img/demos/` son capturas reales de cada demo a 390×780 px (densidad 2×, JPG). Si cambias un demo, toma una nueva captura con el mismo nombre de archivo.
+## 4. Vistas previas y selector de soluciones
+
+- Las vistas previas de cada tarjeta (`<div class="pv">`) y el teléfono de la portada son HTML y CSS, no imágenes: los textos (nombres de negocios, platillos, precios de ejemplo) se editan directo en `index.html`.
+- Los platillos del teléfono de la portada se definen con `data-name`, `data-price` y `data-qty` en cada `<li>` de `id="hero-menu"`. `js/site.js` recalcula el total y el mensaje de WhatsApp de ejemplo.
+- Las pestañas del selector usan `data-filter`, y cada tarjeta `data-cat` (`pedidos`, `citas`, `catalogo`, `clientes`, `medida`).
+- Las capturas de `img/demos/` ya no se muestran en la página; se conservan como referencia.
 
 ## 5. Publicar cambios
 
@@ -37,7 +44,7 @@ La tarjeta al compartir usa `assets/logo-vldz.jpg` (1376×768). Debe ser un JPEG
 **Idea central:** no vendes "una página web", vendes *que no se pierdan pedidos ni citas*. Deja que el dueño pruebe el demo en su propio celular.
 
 1. **Elige negocios con un problema visible**: taquerías con el menú en una foto de Facebook, barberías que agendan por mensajes, tiendas que mandan fotos una por una.
-2. **Manda el enlace directo a la sección que le interesa**: `…/#menu-qr`, `…/#agenda`, `…/#catalogo`, `…/#crm` o `…/#demos`.
+2. **Manda el enlace directo a la sección que le interesa**: `…/#menu-qr`, `…/#agenda`, `…/#catalogo`, `…/#crm`, `…/#a-medida` o `…/#precios`.
 3. **Cierre**: pide logo, productos o servicios y precios. Muestra el avance antes de cobrar el resto (por ejemplo 50 % de anticipo y 50 % a la entrega).
 4. **Después de la venta**: pide un testimonio y permiso para mostrar su sistema como caso real.
 5. **QR del estudio**: genera un QR de este enlace y ponlo en tarjetas o stickers.

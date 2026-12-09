@@ -1,6 +1,6 @@
 # Vldz Estudio · Portafolio comercial
 
-Sitio de Bruno Valdez para vender sistemas web a negocios locales: menú QR con pedidos, agenda de citas, catálogo con carrito, mini CRM y desarrollo a medida.
+Sitio de Bruno Valdez para vender sistemas web a negocios locales: menú QR con pedidos, agenda de citas, catálogo con carrito, mini CRM y página a medida. Precios de lanzamiento desde $300 MXN + $50 MXN/mes, sin plazos forzosos.
 
 HTML, CSS y JavaScript sin dependencias ni build. Se publica en GitHub Pages:
 **https://pato6676.github.io/portafolio-agencia-digital/**
@@ -10,8 +10,8 @@ HTML, CSS y JavaScript sin dependencias ni build. Se publica en GitHub Pages:
 ```
 index.html          Todo el contenido del sitio (textos, precios, enlaces)
 css/styles.css      Estilos (mobile-first; colores en :root)
-js/site.js          Mensajes de WhatsApp por botón y demos interactivos
-img/demos/          Capturas reales de cada demo (390×780 @2x)
+js/site.js          Mensajes de WhatsApp por botón, selector de soluciones y menú interactivo de la portada
+img/demos/          Capturas de referencia de cada demo (no se muestran en la página)
 assets/             Identidad de Vldz Estudio:
                       logo-vldz.jpg             logo original (JPEG real; tarjeta al compartir)
                       logo-vldz-original.webp   archivo original recibido (WebP)
